@@ -1,0 +1,90 @@
+﻿@model List<OpenEMRWeb.Models.Patient>
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- SOL TARAF: KAYIT FORMU -->
+        <div class="col-md-4 shadow-sm p-4 bg-light rounded">
+            <h4 class="mb-4">Yeni Hasta Kaydı</h4>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">T.C. Kimlik No</label>
+                    <input name="IdentityNumber" class="form-control" required maxlength="11" placeholder="11 hane giriniz" />
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Ad</label>
+                        <input name="FirstName" class="form-control" required />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Soyad</label>
+                        <input name="LastName" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cinsiyet</label>
+                    <select name="Gender" class="form-select">
+                        <option value="Kadın">Kadın</option>
+                        <option value="Erkek">Erkek</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Doğum Tarihi</label>
+                    <input type="date" name="DateOfBirth" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">İletişim Numarası</label>
+                    <input name="ContactNumber" class="form-control" required placeholder="05XX XXX XX XX" />
+                </div>
+
+                <!-- ADRES ALANINI BURAYA, BUTONUN ÜSTÜNE ALDIK -->
+                <div class="mb-3">
+                    <label class="form-label">Adres</label>
+                    <textarea name="Address" class="form-control" rows="3" placeholder="Adresi buraya giriniz" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-2">Kaydet</button>
+            </form>
+        </div>
+
+        <!-- SAĞ TARAF: LİSTELEME -->
+        <div class="col-md-8 px-5">
+            <h4 class="mb-4">Kayıtlı Hasta Listesi</h4>
+            <div class="table-responsive">
+                <table class="table table-hover border">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>T.C. Kimlik</th>
+                            <th>Ad Soyad</th>
+                            <th>Cinsiyet</th>
+                            <th>İletişim</th>
+                            <th>Adres</th>
+                            <th>Kayıt Tarihi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model)
+                        {
+                            <tr>
+                                <td>@p.IdentityNumber</td>
+                                <td>@p.FirstName @p.LastName</td>
+                                <td>@p.Gender</td>
+                                <td>@p.ContactNumber</td>
+                                <td>@p.Address</td>
+                                <td>@p.RegistrationDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
